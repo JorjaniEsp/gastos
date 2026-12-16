@@ -50,6 +50,18 @@ public class GastoService {
         return repository.remove(id);
     }
 
+    public double totalGastado(){
+        List<Gasto> gastos = repository.getAll();
+
+        if(gastos.isEmpty()){
+            return 0.0;
+        }
+
+        return gastos.stream()
+                .map(Gasto::monto)
+                .reduce(0.0, Double::sum);
+    }
+
     private Map<String, String> validateGasto(String descripcion, double monto, Categoria categoria) {
         Map<String, String> errores = new LinkedHashMap<>();
         if (descripcion == null || descripcion.isBlank()) errores.put("descripcion", "No puede estar vacía");
