@@ -16,7 +16,7 @@ public class GastoView {
 
     public void showMenu() {
         while (true) {
-            System.out.println("\n " + ColorText.GREEN +"Gestion de Gastos" + ColorText.RESET);
+            System.out.println("\n " + ConsoleColor.GREEN +"Gestion de Gastos" + ConsoleColor.RESET);
             System.out.println("1. Registrar Gasto");
             System.out.println("2. Listar Gastos");
             System.out.println("3. Buscar Gasto por ID");
@@ -42,16 +42,16 @@ public class GastoView {
                     showSubMenuReports();
                     break;
                 case "7":
-                    System.out.println(ColorText.BLUE +"Saliendo del sitema..." + ColorText.RESET);
+                    System.out.println(ConsoleColor.BLUE +"Saliendo del sitema..." + ConsoleColor.RESET);
                     return;
                 default:
-                    System.out.println(ColorText.RED + "Seleccion incorrecta" + ColorText.RESET);
+                    System.out.println(ConsoleColor.RED + "Seleccion incorrecta" + ConsoleColor.RESET);
             }
         }
     }
 
     private void showSubMenuReports() {
-        System.out.println("\n"+ ColorText.CIAN +"Reportes" + ColorText.RESET);
+        System.out.println("\n"+ ConsoleColor.CIAN +"Reportes" + ConsoleColor.RESET);
         System.out.println("1. Total gastado");
         System.out.println("2. Total por categoria");
         System.out.println("3. Top 3 gastos mas altos");
@@ -76,10 +76,10 @@ public class GastoView {
             case "6":
                 break;
             case "7":
-                System.out.println(ColorText.CIAN +"Volviendo al menu principal" + ColorText.RESET);
+                System.out.println(ConsoleColor.CIAN +"Volviendo al menu principal" + ConsoleColor.RESET);
                 break;
             default:
-                System.out.println(ColorText.RED + "Seleccion incorrecta." + ColorText.RESET);
+                System.out.println(ConsoleColor.RED + "Seleccion incorrecta." + ConsoleColor.RESET);
         }
     }
 
