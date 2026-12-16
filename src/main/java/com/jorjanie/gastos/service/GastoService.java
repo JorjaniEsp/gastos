@@ -78,6 +78,18 @@ public class GastoService {
                 ));
     }
 
+    public List<Gasto> gastosMayoresA(int monto){
+        List<Gasto> gastos = repository.getAll();
+
+        if(gastos.isEmpty()){
+            return new ArrayList<>();
+        }
+
+        return gastos.stream()
+                .filter(g -> g.monto() > monto)
+                .toList();
+    }
+
     private Map<String, String> validateGasto(String descripcion, double monto, Categoria categoria) {
         Map<String, String> errores = new LinkedHashMap<>();
         if (descripcion == null || descripcion.isBlank()) errores.put("descripcion", "No puede estar vacía");
