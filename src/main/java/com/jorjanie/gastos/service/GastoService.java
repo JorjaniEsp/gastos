@@ -46,6 +46,10 @@ public class GastoService {
         repository.update(id,gastoActualizado);
     }
 
+    public Gasto removeGasto(int id) throws GastoException {
+        return repository.remove(id);
+    }
+
     private Map<String, String> validateGasto(String descripcion, double monto, Categoria categoria) {
         Map<String, String> errores = new LinkedHashMap<>();
         if (descripcion == null || descripcion.isBlank()) errores.put("descripcion", "No puede estar vacía");
