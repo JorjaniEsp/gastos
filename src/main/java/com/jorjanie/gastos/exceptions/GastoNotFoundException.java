@@ -6,4 +6,7 @@ public class GastoNotFoundException extends GastoException {
         super(message);
         this.id = id;
     }
+    public int getId(){
+        return id;
+    }
 }
