@@ -1,16 +1,17 @@
 package com.jorjanie.gastos.exceptions;
 
 import java.util.List;
+import java.util.Map;
 
 public class GastoValidationException extends GastoException {
-    private final List<String> errores;
+    private final Map<String, String> errores;
 
-    public GastoValidationException(List<String> errores) {
-        super(String.join(", ", errores));
+    public GastoValidationException(Map<String, String> errores) {
+        super(String.join(", ", errores.values()));
         this.errores = errores;
     }
 
-    public List<String> getErrores() {
+    public Map<String,String> getErrores() {
         return errores;
     }
 }
