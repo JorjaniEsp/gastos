@@ -8,6 +8,7 @@ import com.jorjanie.gastos.model.Gasto;
 import com.jorjanie.gastos.reposritory.Repository;
 
 import java.util.*;
+import java.util.stream.Collectors;
 
 public class GastoService {
     private final Repository<Gasto, Integer> repository;
@@ -60,6 +61,21 @@ public class GastoService {
         return gastos.stream()
                 .map(Gasto::monto)
                 .reduce(0.0, Double::sum);
+    }
+
+    public Map<Categoria, Double> totalPorCategoria(){
+        List<Gasto> gastos = repository.getAll();
+
+        if(gastos.isEmpty()){
+            return new HashMap<>();
+        }
+
+        return gastos.stream()
+                .collect(Collectors.toMap(
+                        Gasto::categoria,
+                        Gasto::monto,
+                        Double::sum
+                ));
     }
 
     private Map<String, String> validateGasto(String descripcion, double monto, Categoria categoria) {
