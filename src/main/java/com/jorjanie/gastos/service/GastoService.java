@@ -37,23 +37,13 @@ public class GastoService {
     }
 
     public void editGasto(int id, String descripcion, double monto, Categoria categoria) throws GastoException {
+        Gasto oldGasto = findById(id);
         Map<String, String> erores = validateGasto(descripcion,monto,categoria);
         if(!erores.isEmpty()){
             throw new GastoValidationException(erores);
         }
-        Gasto gastoActualizado = new Gasto(id, descripcion, monto, categoria);
+        Gasto gastoActualizado = new Gasto(oldGasto.id(), descripcion, monto, categoria);
         repository.update(id,gastoActualizado);
-    }
-
-    private boolean validateDescripcion(String descripcion){
-        if(descripcion == null || descripcion.isBlank()){
-           return false;
-        }
-        return true;
-    }
-
-    private boolean validateMonto(double monto){
-        return monto > 0;
     }
 
     private Map<String, String> validateGasto(String descripcion, double monto, Categoria categoria) {
