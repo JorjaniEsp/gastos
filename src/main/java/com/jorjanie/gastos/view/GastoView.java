@@ -96,8 +96,10 @@ public class GastoView {
                     verMayoresA();
                     break;
                 case "5":
+                    promedioPorCategoria();
                     break;
                 case "6":
+
                     break;
                 case "7":
                     System.out.println(color("Volviendo al menu principal", CIAN));
@@ -243,6 +245,21 @@ public class GastoView {
         }
         System.out.println(color("Gastos mas caros:", YELLOW));
         gastos.forEach(g -> System.out.println(prettyGasto(g)));
+    }
+
+    private void promedioPorCategoria(){
+        Map<Categoria,Double> categorias = controller.promedioPorCategoria();
+
+        if(categorias.isEmpty()){
+            System.out.println("No hay gastos registrado para realizar el calculo");
+            return;
+        }
+
+        System.out.println(color("Promedio por categorias", YELLOW));
+        categorias.forEach(
+                (c,m) -> System.out.println( c + ": " + colorMonto(m))
+        );
+        System.out.println(color("Si una categoria no se vizualiza es por que no hay gastos en dicha categoria", YELLOW));
     }
 
     private String prettyGasto(Gasto gasto){
