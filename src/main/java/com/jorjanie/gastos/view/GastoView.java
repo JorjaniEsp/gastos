@@ -119,15 +119,15 @@ public class GastoView {
             System.out.println(color("Aun no hay gastos registrados.", YELLOW));
         }
         gastos.forEach( g -> {
-            System.out.println("Gasto:" + g.id());
-            System.out.println("Descripcion" + g.descripcion());
+            System.out.println("Gasto ID:" + g.id());
+            System.out.println("Descripcion: " + g.descripcion());
             System.out.printf("Monto: $" + g.monto());
             System.out.println("Categoria: " + g.categoria() + " \n");
         });
     }
 
     private void buscarGasto(){
-       int id = pedir("Ingrese el id del gasto a buscar: ", Integer::parseInt);
+       int id = pedir(color("Ingrese el id del gasto a buscar: ", GREEN), Integer::parseInt);
        try {
            Gasto gasto = controller.findById(id);
            System.out.println(color(gasto.toString(), GREEN));
@@ -140,21 +140,18 @@ public class GastoView {
         int id = pedir("Ingrese el id del gasto: ", Integer::parseInt);
         try {
             Gasto gasto = controller.findById(id);
+            System.out.println(color("Presione enter si no desea cambiar algun campo.. ", YELLOW));
 
             String descripcion = pedir(
-                    "Descripcion actual: " + gasto.descripcion() + "\n Ingrese la nueva descripcion:\n "
-                            + "Presione enter si no desea cambiar este campo.. "
-                    , s -> s.isBlank() ? gasto.descripcion() : s);
+                    "Descripcion actual: " + gasto.descripcion() + "\n Ingrese la nueva descripcion:\n ", s -> s.isBlank() ? gasto.descripcion() : s);
 
             double monto = pedir(
                     "Monto actual: " + gasto.monto() + "\n Ingrese el nuevo monto:\n "
-                    + "Presione enter si no desea cambiar este campo.. ",
-                    s -> s.isBlank() ? gasto.monto() : Double.parseDouble(s)
+                    ,s -> s.isBlank() ? gasto.monto() : Double.parseDouble(s)
             );
 
             Categoria categoria = pedir(
                     "Categoria actual: " + gasto.categoria() + "\n Ingrese la nueva categoria(COMIDA, TRANSPORTE, ESTUDIO, OCIO, SERVICIOS):\n "
-                            + "Presione enter si no desea cambiar este campo.. "
                     ,s -> s.isBlank() ? gasto.categoria() : Categoria.valueOf(s)
             );
 
