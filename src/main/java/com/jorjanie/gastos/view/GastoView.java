@@ -3,10 +3,11 @@ package com.jorjanie.gastos.view;
 import com.jorjanie.gastos.controller.GastoController;
 import com.jorjanie.gastos.exceptions.GastoValidationException;
 import com.jorjanie.gastos.model.Categoria;
+import com.jorjanie.gastos.model.Gasto;
 
 import static com.jorjanie.gastos.view.ConsoleColor.*;
 
-
+import java.util.List;
 import java.util.Scanner;
 import java.util.function.Function;
 
@@ -35,8 +36,10 @@ public class GastoView {
 
             switch (option) {
                 case "1":
+                    registrar();
                     break;
                 case "2":
+                    verGastos();
                     break;
                 case "3":
                     break;
@@ -93,17 +96,31 @@ public class GastoView {
         String descripcion = pedir("Ingrese la descripcion: ", String::trim);
         double monto = pedir("Ingrese el monto: ", Double::parseDouble);
         Categoria categoria = pedir(
-                "Ingrese la categoria: (COMIDA, TRANSPORTE, ESTUDIO, OCIO, SERVICIOS)",
+                "Ingrese la categoria: (COMIDA, TRANSPORTE, ESTUDIO, OCIO, SERVICIOS): ",
                 t -> Categoria.valueOf(t.toUpperCase().trim())
         );
 
         try {
             controller.createGasto(descripcion,monto,categoria);
+            System.out.println(color("Gasto resgistrado exitosamente.", RESET));
         } catch (GastoValidationException e) {
             e.getErrores().forEach(
                     (k,v) -> System.out.println("Error(" + k +"): " + v)
             );
         }
+    }
+
+    public void verGastos(){
+        List<Gasto> gastos = controller.getAll();
+        if (gastos.isEmpty()){
+            System.out.println(color("Aun no hay gastos registrados.", YELLOW));
+        }
+        gastos.forEach( g -> {
+            System.out.println("Gasto:" + g.id());
+            System.out.println("Descripcion" + g.descripcion());
+            System.out.printf("Monto: %d3%n", g.monto());
+            System.out.println("Categoria: " + g.categoria() + " \n");
+        });
     }
 
     private <T> T pedir(String mensaje, Function<String, T> conversor) {
