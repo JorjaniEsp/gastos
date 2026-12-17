@@ -77,6 +77,7 @@ public class GastoView {
 
         switch (option) {
             case "1":
+                verTotalGastado();
                 break;
             case "2":
                 break;
@@ -187,6 +188,14 @@ public class GastoView {
         } catch (GastoException e) {
             System.out.println(color(e.getMessage(), RED));
         }
+    }
+
+    private void verTotalGastado(){
+        double totalGastado = controller.totalGastado();
+        System.out.println("El total gastado es de: $ " + color(
+                String.valueOf(totalGastado),
+                totalGastado > 1500.0 ? RED :
+                        totalGastado > 750.0 ? YELLOW : GREEN));
     }
 
     private <T> T pedir(String mensaje, Function<String, T> conversor) {
