@@ -1,18 +1,22 @@
 package com.jorjanie.gastos.view;
 
 import com.jorjanie.gastos.controller.GastoController;
+import com.jorjanie.gastos.exceptions.GastoValidationException;
+import com.jorjanie.gastos.model.Categoria;
+
 import static com.jorjanie.gastos.view.ConsoleColor.*;
 
 
 import java.util.Scanner;
+import java.util.function.Function;
 
 public class GastoView {
-    private final GastoController gastoController;
+    private final GastoController controller;
     private final Scanner scanner;
 
 
-    public GastoView(GastoController gastoController) {
-        this.gastoController = gastoController;
+    public GastoView(GastoController controller) {
+        this.controller = controller;
         this.scanner = new Scanner(System.in);
     }
 
@@ -85,7 +89,33 @@ public class GastoView {
         }
     }
 
+    private void registrar(){
+        String descripcion = pedir("Ingrese la descripcion: ", String::trim);
+        double monto = pedir("Ingrese el monto: ", Double::parseDouble);
+        Categoria categoria = pedir(
+                "Ingrese la categoria: (COMIDA, TRANSPORTE, ESTUDIO, OCIO, SERVICIOS)",
+                t -> Categoria.valueOf(t.toUpperCase().trim())
+        );
 
+        try {
+            controller.createGasto(descripcion,monto,categoria);
+        } catch (GastoValidationException e) {
+            e.getErrores().forEach(
+                    (k,v) -> System.out.println("Error(" + k +"): " + v)
+            );
+        }
+    }
 
+    private <T> T pedir(String mensaje, Function<String, T> conversor) {
+        while (true) {
+            System.out.print(color(mensaje, CIAN));
+            String entrada = scanner.nextLine().trim();
+            try {
+                return conversor.apply(entrada);
+            } catch (Exception e) {
+                System.out.println(color("Valor inválido, intenta de nuevo", RED));
+            }
+        }
+    }
 }
 
