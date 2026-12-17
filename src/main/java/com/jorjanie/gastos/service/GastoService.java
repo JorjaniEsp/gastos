@@ -78,6 +78,19 @@ public class GastoService {
                 ));
     }
 
+    public List<Gasto> top3gastos(){
+        List<Gasto> gastos = repository.getAll();
+
+        if(gastos.isEmpty()){
+            return new ArrayList<>();
+        }
+
+        return gastos.stream()
+                .sorted(Comparator.comparing(Gasto::monto).reversed())
+                .limit(3)
+                .toList();
+    }
+
     public List<Gasto> gastosMayoresA(int monto){
         List<Gasto> gastos = repository.getAll();
 
