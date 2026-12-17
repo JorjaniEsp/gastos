@@ -9,6 +9,7 @@ import com.jorjanie.gastos.model.Gasto;
 import static com.jorjanie.gastos.view.ConsoleColor.*;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Scanner;
 import java.util.function.Function;
 
@@ -64,36 +65,38 @@ public class GastoView {
     }
 
     private void showSubMenuReports() {
-        System.out.println(color("\n Reportes", CIAN));
-        System.out.println("1. Total gastado");
-        System.out.println("2. Total por categoria");
-        System.out.println("3. Top 3 gastos mas altos");
-        System.out.println("4. Gastos mayores a un monto");
-        System.out.println("5. Buscar por descripcion");
-        System.out.println("6. Promedio por categoria");
-        System.out.println("7. Volver");
+        while (true) {
+            System.out.println(color("\n Reportes", CIAN));
+            System.out.println("1. Total gastado");
+            System.out.println("2. Total por categoria");
+            System.out.println("3. Top 3 gastos mas altos");
+            System.out.println("4. Gastos mayores a un monto");
+            System.out.println("5. Buscar por descripcion");
+            System.out.println("6. Promedio por categoria");
+            System.out.println("7. Volver");
 
-        String option = scanner.nextLine().trim();
-
-        switch (option) {
-            case "1":
-                verTotalGastado();
-                break;
-            case "2":
-                break;
-            case "3":
-                break;
-            case "4":
-                break;
-            case "5":
-                break;
-            case "6":
-                break;
-            case "7":
-                System.out.println(color("Volviendo al menu principal" ,CIAN));
-                break;
-            default:
-                System.out.println(color("Seleccion incorrecta.", RED));
+            String option = scanner.nextLine().trim();
+            switch (option) {
+                case "1":
+                    verTotalGastado();
+                    break;
+                case "2":
+                    verTotalCategoria();
+                    break;
+                case "3":
+                    break;
+                case "4":
+                    break;
+                case "5":
+                    break;
+                case "6":
+                    break;
+                case "7":
+                    System.out.println(color("Volviendo al menu principal", CIAN));
+                    break;
+                default:
+                    System.out.println(color("Seleccion incorrecta.", RED));
+            }
         }
     }
 
@@ -194,8 +197,25 @@ public class GastoView {
         double totalGastado = controller.totalGastado();
         System.out.println("El total gastado es de: $ " + color(
                 String.valueOf(totalGastado),
-                totalGastado > 1500.0 ? RED :
-                        totalGastado > 750.0 ? YELLOW : GREEN));
+                colorMonto(totalGastado)
+        ));
+    }
+
+    private void verTotalCategoria(){
+        Map<Categoria,Double> categriaTotal = controller.totalPorCategoria();
+        if (categriaTotal.isEmpty()){
+            System.out.println("Aun no hay gastos");
+            return;
+        }
+        System.out.println(color("Total gastado por categoria", YELLOW));
+        categriaTotal.forEach(
+                (k,m) -> System.out.println( k + " : " + colorMonto(m))
+        );
+    }
+    
+    private String colorMonto(double monto) {
+        return color(String.valueOf(monto), monto > 1500.0 ? RED :
+                monto > 750.0 ? YELLOW : GREEN);
     }
 
     private <T> T pedir(String mensaje, Function<String, T> conversor) {
