@@ -10,6 +10,7 @@ import com.jorjanie.gastos.reposritory.Repository;
 import java.util.*;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.util.stream.Collector;
 import java.util.stream.Collectors;
 
 public class GastoService {
@@ -125,6 +126,20 @@ public class GastoService {
                     return matcher.find();
                 })
                 .toList();
+    }
+
+    public Map<Categoria, Double> promedioPorCategoria(){
+        List<Gasto> gastos = repository.getAll();
+
+        if(gastos.isEmpty()){
+            return new HashMap<>();
+        }
+
+        return gastos.stream()
+                .collect(Collectors.groupingBy(
+                        Gasto::categoria,
+                        Collectors.averagingDouble(Gasto::monto)
+                ));
     }
 
     private Map<String, String> validateGasto(String descripcion, double monto, Categoria categoria) {
