@@ -33,6 +33,7 @@ public class GastoView {
             System.out.println("5. Eliminar Gasto");
             System.out.println("6. Ver Reportes");
             System.out.println("7. Salir");
+            System.out.print(":  ");
 
             String option = scanner.nextLine().trim();
 
@@ -73,7 +74,8 @@ public class GastoView {
             System.out.println("4. Gastos mayores a un monto");
             System.out.println("5. Buscar por descripcion");
             System.out.println("6. Promedio por categoria");
-            System.out.println("7. Volver");
+            System.out.println("7. Volver al menu anterior");
+            System.out.print(" : ");
 
             String option = scanner.nextLine().trim();
             switch (option) {
@@ -84,8 +86,10 @@ public class GastoView {
                     verTotalCategoria();
                     break;
                 case "3":
+                    top3Gasto();
                     break;
                 case "4":
+                    verMayoresA();
                     break;
                 case "5":
                     break;
@@ -93,7 +97,7 @@ public class GastoView {
                     break;
                 case "7":
                     System.out.println(color("Volviendo al menu principal", CIAN));
-                    break;
+                    return;
                 default:
                     System.out.println(color("Seleccion incorrecta.", RED));
             }
@@ -123,19 +127,14 @@ public class GastoView {
         if (gastos.isEmpty()){
             System.out.println(color("Aun no hay gastos registrados.", YELLOW));
         }
-        gastos.forEach( g -> {
-            System.out.println("Gasto ID:" + g.id());
-            System.out.println("Descripcion: " + g.descripcion());
-            System.out.printf("Monto: $" + g.monto());
-            System.out.println("Categoria: " + g.categoria() + " \n");
-        });
+        gastos.forEach( g -> System.out.println(prettyGasto(g)));
     }
 
     private void buscarGasto(){
        int id = pedir(color("Ingrese el id del gasto a buscar: ", GREEN), Integer::parseInt);
        try {
            Gasto gasto = controller.findById(id);
-           System.out.println(color(gasto.toString(), GREEN));
+           System.out.println(prettyGasto(gasto));
        } catch (GastoException e) {
            System.out.println(color(e.getMessage(), RED));
        }
@@ -193,18 +192,26 @@ public class GastoView {
         }
     }
 
+    private void verMayoresA(){
+        double monto = pedir("Ingrese el monto minimo de los gastos a ver", Double::parseDouble);
+        List<Gasto> resultado = controller.gastosMayoresA(monto);
+        if (resultado.isEmpty()){
+            System.out.println("No hay gastos que superen ese monto.");
+            return;
+        }
+        System.out.println(color("Gastos mayores a " + monto +"\nn", YELLOW ));
+        resultado.forEach(g -> System.out.println(prettyGasto(g)));
+    }
+
     private void verTotalGastado(){
         double totalGastado = controller.totalGastado();
-        System.out.println("El total gastado es de: $ " + color(
-                String.valueOf(totalGastado),
-                colorMonto(totalGastado)
-        ));
+        System.out.println("El total gastado es de: $ " + colorMonto(totalGastado));
     }
 
     private void verTotalCategoria(){
         Map<Categoria,Double> categriaTotal = controller.totalPorCategoria();
         if (categriaTotal.isEmpty()){
-            System.out.println("Aun no hay gastos");
+            System.out.println("Aun no hay gastos registrados");
             return;
         }
         System.out.println(color("Total gastado por categoria", YELLOW));
@@ -212,7 +219,24 @@ public class GastoView {
                 (k,m) -> System.out.println( k + " : " + colorMonto(m))
         );
     }
-    
+
+    private void top3Gasto(){
+        List<Gasto> gastos = controller.top3gastos();
+        if(gastos.isEmpty()){
+            System.out.println("Aun no hay gastos registrados");
+            return;
+        }
+        System.out.println(color("Gastos mas caros:", YELLOW));
+        gastos.forEach(g -> System.out.println(prettyGasto(g)));
+    }
+
+    private String prettyGasto(Gasto gasto){
+        return "Gasto ID: " + color(gasto.id().toString(), CIAN) + "\n"
+                + "Descripcion: " + gasto.descripcion() + "\n"
+                + "Monto: " + colorMonto(gasto.monto()) + "\n"
+                + "Categoria: " + gasto.categoria() + "\n";
+    }
+
     private String colorMonto(double monto) {
         return color(String.valueOf(monto), monto > 1500.0 ? RED :
                 monto > 750.0 ? YELLOW : GREEN);
