@@ -1,6 +1,8 @@
 package com.jorjanie.gastos.view;
 
 import com.jorjanie.gastos.controller.GastoController;
+import static com.jorjanie.gastos.view.ConsoleColor.*;
+
 
 import java.util.Scanner;
 
@@ -16,7 +18,7 @@ public class GastoView {
 
     public void showMenu() {
         while (true) {
-            System.out.println("\n " + ConsoleColor.GREEN +"Gestion de Gastos" + ConsoleColor.RESET);
+            System.out.println(color("\n Gestion de Gastos", GREEN));
             System.out.println("1. Registrar Gasto");
             System.out.println("2. Listar Gastos");
             System.out.println("3. Buscar Gasto por ID");
@@ -42,16 +44,16 @@ public class GastoView {
                     showSubMenuReports();
                     break;
                 case "7":
-                    System.out.println(ConsoleColor.BLUE +"Saliendo del sitema..." + ConsoleColor.RESET);
+                    System.out.println(color("Saliendo del sitema...", CIAN));
                     return;
                 default:
-                    System.out.println(ConsoleColor.RED + "Seleccion incorrecta" + ConsoleColor.RESET);
+                    System.out.println(color("Seleccion incorrecta" , RED));
             }
         }
     }
 
     private void showSubMenuReports() {
-        System.out.println("\n"+ ConsoleColor.CIAN +"Reportes" + ConsoleColor.RESET);
+        System.out.println(color("\n Reportes", CIAN));
         System.out.println("1. Total gastado");
         System.out.println("2. Total por categoria");
         System.out.println("3. Top 3 gastos mas altos");
@@ -76,12 +78,14 @@ public class GastoView {
             case "6":
                 break;
             case "7":
-                System.out.println(ConsoleColor.CIAN +"Volviendo al menu principal" + ConsoleColor.RESET);
+                System.out.println(color("Volviendo al menu principal" ,CIAN));
                 break;
             default:
-                System.out.println(ConsoleColor.RED + "Seleccion incorrecta." + ConsoleColor.RESET);
+                System.out.println(color("Seleccion incorrecta.", RED));
         }
     }
+
+
 
 }
 

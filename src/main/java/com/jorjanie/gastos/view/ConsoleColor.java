@@ -14,4 +14,17 @@ public final class ConsoleColor {
     static String color(String message, String color){
         return color + message + RESET;
     }
+
+    static void prueba(){
+        System.out.println(ConsoleColor.BLUE+"Hola"+ConsoleColor.RESET);
+        System.out.println(ConsoleColor.CIAN+"Hola"+ConsoleColor.RESET);
+        System.out.println(ConsoleColor.GREEN+"Hola"+ConsoleColor.RESET);
+        System.out.println(ConsoleColor.PURPLE+"Hola"+ConsoleColor.RESET);
+        System.out.println(ConsoleColor.RED+"Hola"+ConsoleColor.RESET);
+        System.out.println(ConsoleColor.YELLOW+"Hola"+ConsoleColor.RESET);
+    }
+
+    public static void main(String[] args) {
+        prueba();
+    }
 }
