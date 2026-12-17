@@ -99,7 +99,7 @@ public class GastoView {
                     promedioPorCategoria();
                     break;
                 case "6":
-
+                    reporteGeneral();
                     break;
                 case "7":
                     System.out.println(color("Volviendo al menu principal", CIAN));
@@ -260,6 +260,16 @@ public class GastoView {
                 (c,m) -> System.out.println( c + ": " + colorMonto(m))
         );
         System.out.println(color("Si una categoria no se vizualiza es por que no hay gastos en dicha categoria", YELLOW));
+    }
+
+
+    private void reporteGeneral(){
+        System.out.println("----------------------------");
+        verTotalGastado();
+        verTotalCategoria();
+        top3Gasto();
+        promedioPorCategoria();
+        System.out.println("----------------------------");
     }
 
     private String prettyGasto(Gasto gasto){
