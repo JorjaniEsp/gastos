@@ -43,6 +43,7 @@ public class GastoView {
                     verGastos();
                     break;
                 case "3":
+                    buscarGasto();
                     break;
                 case "4":
                     editar();
@@ -123,6 +124,16 @@ public class GastoView {
             System.out.printf("Monto: $" + g.monto());
             System.out.println("Categoria: " + g.categoria() + " \n");
         });
+    }
+
+    private void buscarGasto(){
+       int id = pedir("Ingrese el id del gasto a buscar: ", Integer::parseInt);
+       try {
+           Gasto gasto = controller.findById(id);
+           System.out.println(color(gasto.toString(), GREEN));
+       } catch (GastoException e) {
+           System.out.println(color(e.getMessage(), RED));
+       }
     }
 
     private void editar(){
