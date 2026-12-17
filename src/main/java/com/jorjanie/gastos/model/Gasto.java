@@ -7,8 +7,7 @@ public record Gasto(Integer id, String descripcion, double monto, Categoria cate
 
     @Override
     public String toString() {
-        return "Gasto\n" +
-                "ID: " + id + "\n" +
+        return "Gasto ID: " + id + "\n" +
                 "Descripcion: " + descripcion + '\n' +
                 "Monto: " + monto + '\n' +
                 "Categoria:" + categoria;
