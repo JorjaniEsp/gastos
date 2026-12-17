@@ -1,6 +1,7 @@
 package com.jorjanie.gastos.view;
 
 import com.jorjanie.gastos.controller.GastoController;
+import com.jorjanie.gastos.exceptions.GastoException;
 import com.jorjanie.gastos.exceptions.GastoValidationException;
 import com.jorjanie.gastos.model.Categoria;
 import com.jorjanie.gastos.model.Gasto;
@@ -44,6 +45,7 @@ public class GastoView {
                 case "3":
                     break;
                 case "4":
+                    editar();
                     break;
                 case "5":
                     break;
@@ -110,7 +112,7 @@ public class GastoView {
         }
     }
 
-    public void verGastos(){
+    private void verGastos(){
         List<Gasto> gastos = controller.getAll();
         if (gastos.isEmpty()){
             System.out.println(color("Aun no hay gastos registrados.", YELLOW));
@@ -118,9 +120,40 @@ public class GastoView {
         gastos.forEach( g -> {
             System.out.println("Gasto:" + g.id());
             System.out.println("Descripcion" + g.descripcion());
-            System.out.printf("Monto: %d3%n", g.monto());
+            System.out.printf("Monto: $" + g.monto());
             System.out.println("Categoria: " + g.categoria() + " \n");
         });
+    }
+
+    private void editar(){
+        int id = pedir("Ingrese el id del gasto: ", Integer::parseInt);
+        try {
+            Gasto gasto = controller.findById(id);
+
+            String descripcion = pedir(
+                    "Descripcion actual: " + gasto.descripcion() + "\n Ingrese la nueva descripcion:\n "
+                            + "Presione enter si no desea cambiar este campo.. "
+                    , s -> s.isBlank() ? gasto.descripcion() : s);
+
+            double monto = pedir(
+                    "Monto actual: " + gasto.monto() + "\n Ingrese el nuevo monto:\n "
+                    + "Presione enter si no desea cambiar este campo.. ",
+                    s -> s.isBlank() ? gasto.monto() : Double.parseDouble(s)
+            );
+
+            Categoria categoria = pedir(
+                    "Categoria actual: " + gasto.categoria() + "\n Ingrese la nueva categoria(COMIDA, TRANSPORTE, ESTUDIO, OCIO, SERVICIOS):\n "
+                            + "Presione enter si no desea cambiar este campo.. "
+                    ,s -> s.isBlank() ? gasto.categoria() : Categoria.valueOf(s)
+            );
+
+            controller.updateGasto(gasto.id(),descripcion,monto,categoria);
+
+        } catch (GastoException e) {
+            System.out.println(e.getMessage());
+        }
+
+
     }
 
     private <T> T pedir(String mensaje, Function<String, T> conversor) {
