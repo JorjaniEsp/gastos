@@ -8,6 +8,8 @@ import com.jorjanie.gastos.model.Gasto;
 import com.jorjanie.gastos.reposritory.Repository;
 
 import java.util.*;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 public class GastoService {
@@ -100,6 +102,28 @@ public class GastoService {
 
         return gastos.stream()
                 .filter(g -> g.monto() > monto)
+                .toList();
+    }
+
+    public List<Gasto> finfByDescripcion(String descripcion){
+        List<Gasto> gastos = repository.getAll();
+
+        if(gastos.isEmpty()) {
+            return new ArrayList<>();
+        }
+
+        Pattern patron = Pattern.compile(
+                Pattern.quote(descripcion.trim()),
+                Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE
+        );
+
+        // 3. Filtrar usando matcher.find() para buscar coincidencia parcial
+        return gastos.stream()
+                .filter(desc -> {
+                    if (desc == null) return false;
+                    Matcher matcher = patron.matcher(desc.descripcion());
+                    return matcher.find();
+                })
                 .toList();
     }
 
