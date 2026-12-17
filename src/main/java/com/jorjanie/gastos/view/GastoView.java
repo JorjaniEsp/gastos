@@ -49,6 +49,7 @@ public class GastoView {
                     editar();
                     break;
                 case "5":
+                    eliminarGasto();
                     break;
                 case "6":
                     showSubMenuReports();
@@ -162,6 +163,30 @@ public class GastoView {
         }
 
 
+    }
+
+    private void eliminarGasto(){
+        int id = pedir("Ingrese el id del gasto a eliminar: ", Integer::parseInt);
+        try {
+            Gasto gasto = controller.findById(id);
+            System.out.println(color("El gastos a eliminar: \n" + gasto.toString(), YELLOW));
+            boolean correcto = pedir("Si es correcto ingrese S, si es correcto, N si no lo es:"
+                    , s -> s.equalsIgnoreCase("s"));
+
+            if(correcto) {
+                System.out.println(color("Gasto eliminado correctamente...", YELLOW));
+                return;
+            }
+
+            boolean continua = pedir("Ingrese s si desea volver a intentar o N si desea volver al menu principal", s -> s.equalsIgnoreCase("s"));
+
+            if (continua) {
+                eliminarGasto();
+            }
+
+        } catch (GastoException e) {
+            System.out.println(color(e.getMessage(), RED));
+        }
     }
 
     private <T> T pedir(String mensaje, Function<String, T> conversor) {
