@@ -29,10 +29,11 @@ public class GastoView {
             System.out.println("1. Registrar Gasto");
             System.out.println("2. Listar Gastos");
             System.out.println("3. Buscar Gasto por ID");
-            System.out.println("4. Editar Gasto");
-            System.out.println("5. Eliminar Gasto");
-            System.out.println("6. Ver Reportes");
-            System.out.println("7. Salir");
+            System.out.println("4. Buscar por descripcion");
+            System.out.println("5. Editar Gasto");
+            System.out.println("6. Eliminar Gasto");
+            System.out.println("7. Ver Reportes");
+            System.out.println("8. Salir");
             System.out.print(":  ");
 
             String option = scanner.nextLine().trim();
@@ -45,18 +46,21 @@ public class GastoView {
                     verGastos();
                     break;
                 case "3":
-                    buscarGasto();
+                    buscarGastoPorId();
                     break;
                 case "4":
-                    editar();
+                    buscarGastoPorDescripcion();
                     break;
                 case "5":
-                    eliminarGasto();
+                    editar();
                     break;
                 case "6":
-                    showSubMenuReports();
+                    eliminarGasto();
                     break;
                 case "7":
+                    showSubMenuReports();
+                    break;
+                case "8":
                     System.out.println(color("Saliendo del sitema...", CIAN));
                     return;
                 default:
@@ -72,8 +76,8 @@ public class GastoView {
             System.out.println("2. Total por categoria");
             System.out.println("3. Top 3 gastos mas altos");
             System.out.println("4. Gastos mayores a un monto");
-            System.out.println("5. Buscar por descripcion");
-            System.out.println("6. Promedio por categoria");
+            System.out.println("5. Promedio por categoria");
+            System.out.println("6. Ver reporte completo");
             System.out.println("7. Volver al menu anterior");
             System.out.print(" : ");
 
@@ -130,7 +134,7 @@ public class GastoView {
         gastos.forEach( g -> System.out.println(prettyGasto(g)));
     }
 
-    private void buscarGasto(){
+    private void buscarGastoPorId(){
        int id = pedir(color("Ingrese el id del gasto a buscar: ", GREEN), Integer::parseInt);
        try {
            Gasto gasto = controller.findById(id);
@@ -138,6 +142,17 @@ public class GastoView {
        } catch (GastoException e) {
            System.out.println(color(e.getMessage(), RED));
        }
+    }
+
+    private void buscarGastoPorDescripcion(){
+        String desc = pedir(color("Ingrese la descrion del gasto a buscar: ", GREEN), String::valueOf);
+        List<Gasto> gastos = controller.findByDescripcion(desc);
+        if(gastos.isEmpty()){
+            System.out.println("No hay gastos con esa descripcion");
+            return;
+        }
+        System.out.println(color("Los gastos que coinciden con la descripcion" + desc + "\n", YELLOW));
+        gastos.forEach( g -> System.out.println(prettyGasto(g)));
     }
 
     private void editar(){
