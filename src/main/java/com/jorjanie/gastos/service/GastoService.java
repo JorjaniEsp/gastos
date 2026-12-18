@@ -8,9 +8,6 @@ import com.jorjanie.gastos.model.Gasto;
 import com.jorjanie.gastos.reposritory.Repository;
 
 import java.util.*;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-import java.util.stream.Collector;
 import java.util.stream.Collectors;
 
 public class GastoService {
@@ -33,47 +30,33 @@ public class GastoService {
     }
 
     public Gasto findById(int id) throws GastoException {
-        Optional<Gasto> gasto = repository.findByID(id);
-        if(gasto.isEmpty()){
-            throw new GastoNotFoundException("No existe un gasto con es ID",id);
-        }
-        return gasto.get();
+        return repository.findByID(id)
+                .orElseThrow(() -> new GastoNotFoundException("No existe un gasto con ese ID", id));
     }
 
     public void editGasto(int id, String descripcion, double monto, Categoria categoria) throws GastoException {
         Gasto oldGasto = findById(id);
-        Map<String, String> erores = validateGasto(descripcion,monto,categoria);
-        if(!erores.isEmpty()){
-            throw new GastoValidationException(erores);
+        Map<String, String> errores = validateGasto(descripcion,monto,categoria);
+        if(!errores.isEmpty()){
+            throw new GastoValidationException(errores);
         }
         Gasto gastoActualizado = new Gasto(oldGasto.id(), descripcion, monto, categoria);
         repository.update(id,gastoActualizado);
     }
 
     public Gasto removeGasto(int id) throws GastoException {
-        return repository.remove(id);
+        Gasto gasto = findById(id);
+        return repository.remove(gasto.id());
     }
 
     public double totalGastado(){
-        List<Gasto> gastos = repository.getAll();
-
-        if(gastos.isEmpty()){
-            return 0.0;
-        }
-
-        return gastos.stream()
-                .map(Gasto::monto)
-                .reduce(0.0, Double::sum);
+        return repository.getAll().stream()
+                .mapToDouble(Gasto::monto)
+                .sum();
     }
 
     public Map<Categoria, Double> totalPorCategoria(){
-        List<Gasto> gastos = repository.getAll();
-
-        if(gastos.isEmpty()){
-            return new HashMap<>();
-        }
-
-        return gastos.stream()
+        return repository.getAll().stream()
                 .collect(Collectors.toMap(
                         Gasto::categoria,
                         Gasto::monto,
@@ -82,60 +65,27 @@ public class GastoService {
     }
 
     public List<Gasto> top3gastos(){
-        List<Gasto> gastos = repository.getAll();
-
-        if(gastos.isEmpty()){
-            return new ArrayList<>();
-        }
-
-        return gastos.stream()
+        return repository.getAll().stream()
                 .sorted(Comparator.comparing(Gasto::monto).reversed())
                 .limit(3)
                 .toList();
     }
 
-    public List<Gasto> gastosMayoresA(int monto){
-        List<Gasto> gastos = repository.getAll();
-
-        if(gastos.isEmpty()){
-            return new ArrayList<>();
-        }
-
-        return gastos.stream()
+    public List<Gasto> gastosMayoresA(double monto){
+        return repository.getAll().stream()
                 .filter(g -> g.monto() > monto)
                 .toList();
     }
 
-    public List<Gasto> finfByDescripcion(String descripcion){
-        List<Gasto> gastos = repository.getAll();
-
-        if(gastos.isEmpty()) {
-            return new ArrayList<>();
-        }
-
-        Pattern patron = Pattern.compile(
-                Pattern.quote(descripcion.trim()),
-                Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE
-        );
-
-        // 3. Filtrar usando matcher.find() para buscar coincidencia parcial
-        return gastos.stream()
-                .filter(desc -> {
-                    if (desc == null) return false;
-                    Matcher matcher = patron.matcher(desc.descripcion());
-                    return matcher.find();
-                })
+    public List<Gasto> findByDescripcion(String texto){
+        String buscado = texto.trim().toLowerCase();
+        return repository.getAll().stream()
+                .filter(g -> g.descripcion().toLowerCase().contains(buscado))
                 .toList();
     }
 
     public Map<Categoria, Double> promedioPorCategoria(){
-        List<Gasto> gastos = repository.getAll();
-
-        if(gastos.isEmpty()){
-            return new HashMap<>();
-        }
-
-        return gastos.stream()
+        return repository.getAll().stream()
                 .collect(Collectors.groupingBy(
                         Gasto::categoria,
                         Collectors.averagingDouble(Gasto::monto)

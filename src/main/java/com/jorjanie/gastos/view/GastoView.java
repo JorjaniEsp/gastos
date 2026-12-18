@@ -132,6 +132,7 @@ public class GastoView {
         List<Gasto> gastos = controller.getAll();
         if (gastos.isEmpty()){
             System.out.println(color("Aun no hay gastos registrados.", YELLOW));
+            return;
         }
         gastos.forEach( g -> System.out.println(prettyGasto(g)));
     }
@@ -173,10 +174,11 @@ public class GastoView {
 
             Categoria categoria = pedir(
                     "Categoria actual: " + gasto.categoria() + "\n Ingrese la nueva categoria(COMIDA, TRANSPORTE, ESTUDIO, OCIO, SERVICIOS):\n "
-                    ,s -> s.isBlank() ? gasto.categoria() : Categoria.valueOf(s)
+                    ,s -> s.isBlank() ? gasto.categoria() : Categoria.valueOf(s.toUpperCase())
             );
 
             controller.updateGasto(gasto.id(),descripcion,monto,categoria);
+            System.out.println(color("Gasto actualizado correctamente", GREEN));
 
         } catch (GastoException e) {
             System.out.println(e.getMessage());
@@ -189,11 +191,12 @@ public class GastoView {
         int id = pedir("Ingrese el id del gasto a eliminar: ", Integer::parseInt);
         try {
             Gasto gasto = controller.findById(id);
-            System.out.println(color("El gastos a eliminar: \n" + gasto.toString(), YELLOW));
+            System.out.println(color("El gastos a eliminar: \n" + prettyGasto(gasto), YELLOW));
             boolean correcto = pedir("Si es correcto ingrese S, si es correcto, N si no lo es:"
                     , s -> s.equalsIgnoreCase("s"));
 
             if(correcto) {
+                controller.removeGasto(gasto.id());
                 System.out.println(color("Gasto eliminado correctamente...", YELLOW));
                 return;
             }

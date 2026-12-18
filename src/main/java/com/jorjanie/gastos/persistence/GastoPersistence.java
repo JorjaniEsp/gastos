@@ -30,7 +30,8 @@ public class GastoPersistence {
 
         try(Reader reader = new FileReader(FILE_PATH)){
             Type listType = new TypeToken<List<Gasto>>(){}.getType();
-            return gson.fromJson(reader,listType);
+            List<Gasto> gastos = gson.fromJson(reader,listType);
+            return gastos == null ? new ArrayList<>() : gastos;
         }catch (IOException e){
             return new ArrayList<>();
         }

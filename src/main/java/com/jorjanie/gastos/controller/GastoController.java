@@ -8,7 +8,6 @@ import com.jorjanie.gastos.service.GastoService;
 
 import java.util.List;
 import java.util.Map;
-import java.util.stream.Collectors;
 
 public class GastoController {
     private final GastoService service;
@@ -54,7 +53,6 @@ public class GastoController {
     }
 
     public List<Gasto> findByDescripcion(String texto){
-        String buscado = texto.trim().toLowerCase();
         return service.findByDescripcion(texto);
     }
 
